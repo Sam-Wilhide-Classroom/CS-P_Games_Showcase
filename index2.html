@@ -15,7 +15,7 @@
   </style>
 </head>
 <body>
-  <h1>🕹️ Class Game Arcade</h1>
+  <h1> Class Game Arcade</h1>
 
   <!-- Copy and paste one .game-card block per game -->
   <div class="game-card" data-game="Ariel-Star-Defender">
@@ -38,40 +38,45 @@
     <button class="like-btn" onclick="likeGame(this)">❤️ <span class="count">...</span></button>
   </div>
 
-    <div class="game-card" data-game="Samer-Star-Defender">
+  <div class="game-card" data-game="Samer-Star-Defender">
     <a class="game-link" href="Samer-Star-Defender.html">Samer-Star-Defender</a>
     <button class="like-btn" onclick="likeGame(this)">❤️ <span class="count">...</span></button>
   </div>
 
-
   <script>
-    // Change this to a unique name for your class (letters, numbers, and hyphens only)
-    const NAMESPACE = "CS-P_Games_Showcase";
+    // Paste your Google Apps Script Web App URL inside the quotes below:
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyWM6OMI7D4AjF4Kic9h3xuLihF5-RpJAuxN7Mg9GEEWpfh-nEpS1nTXifBQIcX33_npg/exec";
+    
+    // Change this string anytime you reset the Google Sheet to allow everyone to vote again
+    const VOTE_SESSION = "arcade-vote-v2";
 
-    // Load current counts when the page opens
-    document.querySelectorAll(".game-card").forEach(async (card) => {
-      const gameId = card.dataset.game;
-      const btn = card.querySelector(".like-btn");
-      const countSpan = card.querySelector(".count");
-
-      if (localStorage.getItem(`liked_${NAMESPACE}_${gameId}`)) {
-        btn.classList.add("liked");
-      }
+    // Load all counts in a single fast request when the page opens
+    async function loadCounts() {
+      document.querySelectorAll(".game-card").forEach((card) => {
+        const gameId = card.dataset.game;
+        if (localStorage.getItem(`${VOTE_SESSION}_${gameId}`)) {
+          card.querySelector(".like-btn").classList.add("liked");
+        }
+      });
 
       try {
-        const res = await fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${gameId}/`);
-        const data = await res.json();
-        countSpan.textContent = data.count || 0;
-      } catch {
-        countSpan.textContent = "0";
+        const res = await fetch(SCRIPT_URL);
+        const counts = await res.json();
+        document.querySelectorAll(".game-card").forEach((card) => {
+          const gameId = card.dataset.game;
+          card.querySelector(".count").textContent = counts[gameId] || 0;
+        });
+      } catch (err) {
+        console.error("Failed to load counts:", err);
+        document.querySelectorAll(".count").forEach((span) => span.textContent = "0");
       }
-    });
+    }
 
     // Add +1 when a visitor clicks the heart
     async function likeGame(btn) {
       const card = btn.closest(".game-card");
       const gameId = card.dataset.game;
-      const storageKey = `liked_${NAMESPACE}_${gameId}`;
+      const storageKey = `${VOTE_SESSION}_${gameId}`;
 
       if (localStorage.getItem(storageKey)) return; // Already liked on this browser
 
@@ -82,13 +87,15 @@
       countSpan.textContent = (parseInt(countSpan.textContent) || 0) + 1;
 
       try {
-        const res = await fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/${gameId}/up`);
+        const res = await fetch(`${SCRIPT_URL}?action=like&game=${encodeURIComponent(gameId)}`);
         const data = await res.json();
         if (data.count !== undefined) countSpan.textContent = data.count;
       } catch (err) {
         console.error("Could not save like:", err);
       }
     }
+
+    loadCounts();
   </script>
 </body>
 </html>
