@@ -2,51 +2,294 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Class KAPLAY Arcade</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 650px; margin: 40px auto; padding: 0 20px; background: #1a1a2e; color: #fff; }
-    h1 { color: #f7d51d; margin-bottom: 24px; }
-    .game-card { display: flex; align-items: center; justify-content: space-between; background: #16213e; border-radius: 10px; margin: 12px 0; padding: 6px 14px 6px 6px; }
-    .game-link { flex: 1; padding: 12px 14px; color: #4cc9f0; text-decoration: none; font-size: 18px; font-weight: bold; }
-    .game-link:hover { color: #fff; }
-    .like-btn { display: flex; align-items: center; gap: 6px; background: #0f3460; color: #fff; border: 2px solid transparent; border-radius: 20px; padding: 8px 14px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.15s; }
-    .like-btn:hover { border-color: #ff4d6d; }
-    .like-btn.liked { background: #3a1528; border-color: #ff4d6d; color: #ff758f; cursor: default; }
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 1050px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background: #1a1a2e;
+      color: #fff;
+    }
+    h1 {
+      color: #f7d51d;
+      margin-bottom: 8px;
+      font-size: 32px;
+    }
+    .subtitle {
+      color: #9aa5ce;
+      margin-top: 0;
+      margin-bottom: 32px;
+    }
+    .section-title {
+      color: #4cc9f0;
+      margin: 36px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #0f3460;
+      font-size: 22px;
+    }
+
+    /* Responsive gallery grid: creates rows of cards that wrap automatically */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      background: #16213e;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #1f335c;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .game-card:hover {
+      transform: translateY(-3px);
+      border-color: #4cc9f0;
+    }
+
+    /* Thumbnail area (links to the game in a new tab) */
+    .thumb-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 125px;
+      text-decoration: none;
+      font-size: 46px;
+      background: linear-gradient(135deg, #0f3460, #233b6e);
+      overflow: hidden;
+    }
+    .thumb-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Category accent gradients for cards without screenshot images */
+    .thumb-star { background: linear-gradient(135deg, #1b2845, #3a1c71); }
+    .thumb-dino { background: linear-gradient(135deg, #134e4a, #0f3460); }
+    .thumb-coin { background: linear-gradient(135deg, #713f12, #451a03); }
+    .thumb-processing { background: linear-gradient(135deg, #312e81, #1e3a8a); }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 12px;
+      gap: 10px;
+    }
+    .game-link {
+      color: #4cc9f0;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .game-link:hover {
+      color: #fff;
+    }
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .play-hint {
+      font-size: 12px;
+      color: #8892b0;
+    }
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f3460;
+      color: #fff;
+      border: 2px solid transparent;
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .like-btn:hover {
+      border-color: #ff4d6d;
+    }
+    .like-btn.liked {
+      background: #3a1528;
+      border-color: #ff4d6d;
+      color: #ff758f;
+      cursor: default;
+    }
   </style>
 </head>
 <body>
-  <h1> Class Game Arcade</h1>
+  <h1>🕹️ Class Game Arcade</h1>
+  <p class="subtitle">Click any game to play it in a new tab, then tap the heart to vote for your favorites!</p>
 
-  <!-- Copy and paste one .game-card block per game -->
-  <div class="game-card" data-game="Ariel-Star-Defender">
-    <a class="game-link" href="Ariel-Star-Defender.html">Ariel-Star-Defender</a>
-    <button class="like-btn" onclick="likeGame(this)">❤️ <span class="count">...</span></button>
+  <!-- =========================================================
+       SECTION 1: STAR DEFENDER GAMES
+       ========================================================= -->
+  <h2 class="section-title">🚀 Star Defender Games</h2>
+  <div class="game-grid">
+
+    <div class="game-card" data-game="Ariel-Star-Defender">
+      <a class="thumb-link thumb-star" href="Ariel-Star-Defender.html" target="_blank" rel="noopener noreferrer">
+        <!-- Optional: replace the emoji below with a real screenshot: -->
+        <!-- <img src="thumbnails/Ariel-Star-Defender.png" alt="Ariel Star Defender"> -->
+        🚀
+      </a>
+      <div class="card-body">
+        <a class="game-link" href="Ariel-Star-Defender.html" target="_blank" rel="noopener noreferrer">Ariel-Star-Defender</a>
+        <div class="card-footer">
+          <span class="play-hint">Opens in new tab ↗</span>
+          <button class="like-btn" onclick="likeGame(this)">❤️ <span class="count">...</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-card" data-game="Musab-Star-Defender">
+      <a class="thumb-link thumb-star" href="Musab-Star-Defender.html" target="_blank" rel="noopener noreferrer">
+        🚀
+      </a>
+      <div class="card-body">
+        <a class="game-link" href="Musab-Star-Defender.html" target="_blank" rel="noopener noreferrer">Musab-Star-Defender</a>
+        <div class="card-footer">
+          <span class="play-hint">Opens in new tab ↗</span>
+          <button class="like-btn" onclick="likeGame(this)">❤️ <span class="count">...</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-card" data-game="Muad-Star-Defender">
+      <a class="thumb-link thumb-star" href="Muad-Star-Defender.html" target="_blank" rel="noopener noreferrer">
+        🚀
+      </a>
+      <div class="card-body">
+        <a class="game-link" href="Muad-Star-Defender.html" target="_blank" rel="noopener noreferrer">Muad-Star-Defender</a>
+        <div class="card-footer">
+          <span class="play-hint">Opens in new tab ↗</span>
+          <button class="like-btn" onclick="likeGame(this)">❤️ <span class="count">...</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-card" data-game="Hassan-Star-Defender">
+      <a class="thumb-link thumb-star" href="Hassan-Star-Defender.html" target="_blank" rel="noopener noreferrer">
+        🚀
+      </a>
+      <div class="card-body">
+        <a class="game-link" href="Hassan-Star-Defender.html" target="_blank" rel="noopener noreferrer">Hassan-Star-Defender</a>
+        <div class="card-footer">
+          <span class="play-hint">Opens in new tab ↗</span>
+          <button class="like-btn" onclick="likeGame(this)">❤️ <span class="count">...</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-card" data-game="Samer-Star-Defender">
+      <a class="thumb-link thumb-star" href="Samer-Star-Defender.html" target="_blank" rel="noopener noreferrer">
+        🚀
+      </a>
+      <div class="card-body">
+        <a class="game-link" href="Samer-Star-Defender.html" target="_blank" rel="noopener noreferrer">Samer-Star-Defender</a>
+        <div class="card-footer">
+          <span class="play-hint">Opens in new tab ↗</span>
+          <button class="like-btn" onclick="likeGame(this)">❤️ <span class="count">...</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD MORE STAR DEFENDER GAMES ABOVE THIS LINE -->
   </div>
 
-  <div class="game-card" data-game="Musab-Star-Defender">
-    <a class="game-link" href="Musab-Star-Defender.html">Musab-Star-Defender</a>
-    <button class="like-btn" onclick="likeGame(this)">❤️ <span class="count">...</span></button>
+  <!-- =========================================================
+       SECTION 2: DINO-RUN GAMES
+       Copy and uncomment the template card below for each game.
+       Make sure data-game="..." is unique for every game!
+       ========================================================= -->
+  <h2 class="section-title">🦖 Dino-Run Games</h2>
+  <div class="game-grid">
+
+    <!--
+    <div class="game-card" data-game="StudentName-Dino-Run">
+      <a class="thumb-link thumb-dino" href="StudentName-Dino-Run.html" target="_blank" rel="noopener noreferrer">
+        🦖
+      </a>
+      <div class="card-body">
+        <a class="game-link" href="StudentName-Dino-Run.html" target="_blank" rel="noopener noreferrer">StudentName-Dino-Run</a>
+        <div class="card-footer">
+          <span class="play-hint">Opens in new tab ↗</span>
+          <button class="like-btn" onclick="likeGame(this)">❤️ <span class="count">...</span></button>
+        </div>
+      </div>
+    </div>
+    -->
+
+    <!-- ADD DINO-RUN GAMES ABOVE THIS LINE -->
   </div>
 
-  <div class="game-card" data-game="Muad-Star-Defender">
-    <a class="game-link" href="Muad-Star-Defender.html">Muad-Star-Defender</a>
-    <button class="like-btn" onclick="likeGame(this)">❤️ <span class="count">...</span></button>
+  <!-- =========================================================
+       SECTION 3: COIN-RUSH GAMES
+       Copy and uncomment the template card below for each game.
+       ========================================================= -->
+  <h2 class="section-title">🪙 Coin-Rush Games</h2>
+  <div class="game-grid">
+
+    <!--
+    <div class="game-card" data-game="StudentName-Coin-Rush">
+      <a class="thumb-link thumb-coin" href="StudentName-Coin-Rush.html" target="_blank" rel="noopener noreferrer">
+        🪙
+      </a>
+      <div class="card-body">
+        <a class="game-link" href="StudentName-Coin-Rush.html" target="_blank" rel="noopener noreferrer">StudentName-Coin-Rush</a>
+        <div class="card-footer">
+          <span class="play-hint">Opens in new tab ↗</span>
+          <button class="like-btn" onclick="likeGame(this)">❤️ <span class="count">...</span></button>
+        </div>
+      </div>
+    </div>
+    -->
+
+    <!-- ADD COIN-RUSH GAMES ABOVE THIS LINE -->
   </div>
 
-  <div class="game-card" data-game="Hassan-Star-Defender">
-    <a class="game-link" href="Hassan-Star-Defender.html">Hassan-Star-Defender</a>
-    <button class="like-btn" onclick="likeGame(this)">❤️ <span class="count">...</span></button>
-  </div>
+  <!-- =========================================================
+       SECTION 4: PROCESSING SKETCHES
+       Copy and uncomment the template card below for each sketch.
+       ========================================================= -->
+  <h2 class="section-title">🎨 Processing Sketches</h2>
+  <div class="game-grid">
 
-  <div class="game-card" data-game="Samer-Star-Defender">
-    <a class="game-link" href="Samer-Star-Defender.html">Samer-Star-Defender</a>
-    <button class="like-btn" onclick="likeGame(this)">❤️ <span class="count">...</span></button>
+    <!--
+    <div class="game-card" data-game="StudentName-Sketch-Name">
+      <a class="thumb-link thumb-processing" href="StudentName-Sketch-Name.html" target="_blank" rel="noopener noreferrer">
+        🎨
+      </a>
+      <div class="card-body">
+        <a class="game-link" href="StudentName-Sketch-Name.html" target="_blank" rel="noopener noreferrer">StudentName-Sketch-Name</a>
+        <div class="card-footer">
+          <span class="play-hint">Opens in new tab ↗</span>
+          <button class="like-btn" onclick="likeGame(this)">❤️ <span class="count">...</span></button>
+        </div>
+      </div>
+    </div>
+    -->
+
+    <!-- ADD PROCESSING SKETCHES ABOVE THIS LINE -->
   </div>
 
   <script>
-    // Paste your Google Apps Script Web App URL inside the quotes below:
+    // Your Google Apps Script Web App URL
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyWM6OMI7D4AjF4Kic9h3xuLihF5-RpJAuxN7Mg9GEEWpfh-nEpS1nTXifBQIcX33_npg/exec";
-    
+
     // Change this string anytime you reset the Google Sheet to allow everyone to vote again
     const VOTE_SESSION = "arcade-vote-v2";
 
